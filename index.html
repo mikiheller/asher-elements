@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Element Explorer - Learn About Atoms!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="stars-container" id="stars"></div>
+    
+    <div class="app-container">
+        <!-- Header with mascot -->
+        <header class="header">
+            <div class="mascot-container">
+                <div class="mascot" id="mascot">
+                    <div class="mascot-body">
+                        <div class="nucleus">
+                            <div class="proton"></div>
+                            <div class="proton"></div>
+                            <div class="neutron"></div>
+                        </div>
+                        <div class="electron-orbit orbit-1">
+                            <div class="electron"></div>
+                        </div>
+                        <div class="electron-orbit orbit-2">
+                            <div class="electron"></div>
+                        </div>
+                    </div>
+                    <div class="mascot-face">
+                        <div class="eye left-eye"></div>
+                        <div class="eye right-eye"></div>
+                        <div class="mouth"></div>
+                    </div>
+                </div>
+                <div class="speech-bubble" id="speechBubble">
+                    <p id="mascotText">Hi there, explorer! I'm <strong>Atom</strong>! Ready to discover the tiny building blocks of EVERYTHING? Let's go on an adventure!</p>
+                    <div class="bubble-tail"></div>
+                </div>
+            </div>
+            <h1 class="title">
+                <span class="title-word">Element</span>
+                <span class="title-word accent">Explorer</span>
+            </h1>
+            <p class="subtitle">Discover the building blocks of the universe!</p>
+        </header>
+
+        <!-- Level Path/Map -->
+        <main class="level-map">
+            <div class="path-container">
+                <!-- Level 0 -->
+                <div class="level-card" data-level="0" data-unlocked="true">
+                    <div class="level-number">0</div>
+                    <div class="level-icon">
+                        <svg viewBox="0 0 100 100" class="icon-svg">
+                            <!-- Lightning bolt and gravity -->
+                            <circle cx="30" cy="50" r="15" fill="#FFD93D"/>
+                            <circle cx="70" cy="50" r="15" fill="#6BCB77"/>
+                            <path d="M45 40 L55 40 L50 55 L58 55 L45 75 L48 58 L42 58 Z" fill="#FF6B6B"/>
+                            <path d="M25 30 Q50 10 75 30" stroke="#4ECDC4" stroke-width="3" fill="none" stroke-dasharray="5,3"/>
+                        </svg>
+                    </div>
+                    <h2 class="level-title">The Four Forces</h2>
+                    <p class="level-desc">Discover the superpowers of the universe!</p>
+                    <div class="level-status">
+                        <span class="status-icon">🌟</span>
+                        <span>Start Here!</span>
+                    </div>
+                </div>
+
+                <div class="path-connector"></div>
+
+                <!-- Level 1 -->
+                <div class="level-card" data-level="1" data-unlocked="true">
+                    <div class="level-number">1</div>
+                    <div class="level-icon">
+                        <svg viewBox="0 0 100 100" class="icon-svg">
+                            <!-- Proton, Neutron, Electron -->
+                            <circle cx="35" cy="45" r="18" fill="#FF6B6B"/>
+                            <text x="35" y="50" text-anchor="middle" fill="white" font-size="16" font-weight="bold">+</text>
+                            <circle cx="65" cy="45" r="18" fill="#95E1D3"/>
+                            <text x="65" y="50" text-anchor="middle" fill="white" font-size="16" font-weight="bold">0</text>
+                            <circle cx="50" cy="75" r="12" fill="#4ECDC4"/>
+                            <text x="50" y="79" text-anchor="middle" fill="white" font-size="14" font-weight="bold">−</text>
+                        </svg>
+                    </div>
+                    <h2 class="level-title">Meet the Particles</h2>
+                    <p class="level-desc">Protons, Neutrons, and Electrons!</p>
+                    <div class="level-status">
+                        <span class="status-icon">⚡</span>
+                        <span>Ready!</span>
+                    </div>
+                </div>
+
+                <div class="path-connector"></div>
+
+                <!-- Level 2 -->
+                <div class="level-card" data-level="2" data-unlocked="true">
+                    <div class="level-number">2</div>
+                    <div class="level-icon">
+                        <svg viewBox="0 0 100 100" class="icon-svg">
+                            <!-- Nucleus with glue -->
+                            <circle cx="40" cy="45" r="12" fill="#FF6B6B"/>
+                            <circle cx="55" cy="40" r="12" fill="#95E1D3"/>
+                            <circle cx="60" cy="55" r="12" fill="#FF6B6B"/>
+                            <circle cx="45" cy="58" r="12" fill="#95E1D3"/>
+                            <path d="M40 45 L55 40" stroke="#FFD93D" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M55 40 L60 55" stroke="#FFD93D" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M60 55 L45 58" stroke="#FFD93D" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M45 58 L40 45" stroke="#FFD93D" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h2 class="level-title">Neutron Glue</h2>
+                    <p class="level-desc">Why neutrons keep atoms together!</p>
+                    <div class="level-status">
+                        <span class="status-icon">🧲</span>
+                        <span>Ready!</span>
+                    </div>
+                </div>
+
+                <div class="path-connector"></div>
+
+                <!-- Level 3 -->
+                <div class="level-card" data-level="3" data-unlocked="true">
+                    <div class="level-number">3</div>
+                    <div class="level-icon">
+                        <svg viewBox="0 0 100 100" class="icon-svg">
+                            <!-- Full atom -->
+                            <circle cx="50" cy="50" r="10" fill="#FF6B6B"/>
+                            <ellipse cx="50" cy="50" rx="35" ry="15" fill="none" stroke="#4ECDC4" stroke-width="2" transform="rotate(-30 50 50)"/>
+                            <ellipse cx="50" cy="50" rx="35" ry="15" fill="none" stroke="#4ECDC4" stroke-width="2" transform="rotate(30 50 50)"/>
+                            <ellipse cx="50" cy="50" rx="35" ry="15" fill="none" stroke="#4ECDC4" stroke-width="2" transform="rotate(90 50 50)"/>
+                            <circle cx="85" cy="50" r="5" fill="#4ECDC4"/>
+                            <circle cx="25" cy="25" r="5" fill="#4ECDC4"/>
+                            <circle cx="50" cy="85" r="5" fill="#4ECDC4"/>
+                        </svg>
+                    </div>
+                    <h2 class="level-title">Build an Atom</h2>
+                    <p class="level-desc">Put together your first atom!</p>
+                    <div class="level-status">
+                        <span class="status-icon">🔬</span>
+                        <span>Ready!</span>
+                    </div>
+                </div>
+
+                <div class="path-connector"></div>
+
+                <!-- Level 4 -->
+                <div class="level-card" data-level="4" data-unlocked="true">
+                    <div class="level-number">4</div>
+                    <div class="level-icon">
+                        <svg viewBox="0 0 100 100" class="icon-svg">
+                            <!-- One atom vs many -->
+                            <circle cx="25" cy="50" r="12" fill="#6BCB77" opacity="0.8"/>
+                            <text x="55" y="55" fill="#6BCB77" font-size="20" font-weight="bold">→</text>
+                            <circle cx="70" cy="35" r="8" fill="#6BCB77"/>
+                            <circle cx="85" cy="35" r="8" fill="#6BCB77"/>
+                            <circle cx="70" cy="50" r="8" fill="#6BCB77"/>
+                            <circle cx="85" cy="50" r="8" fill="#6BCB77"/>
+                            <circle cx="70" cy="65" r="8" fill="#6BCB77"/>
+                            <circle cx="85" cy="65" r="8" fill="#6BCB77"/>
+                        </svg>
+                    </div>
+                    <h2 class="level-title">Atoms vs Elements</h2>
+                    <p class="level-desc">One atom or many atoms together?</p>
+                    <div class="level-status">
+                        <span class="status-icon">🧱</span>
+                        <span>Ready!</span>
+                    </div>
+                </div>
+
+                <div class="path-connector"></div>
+
+                <!-- Level 5 -->
+                <div class="level-card featured" data-level="5" data-unlocked="true">
+                    <div class="level-number">5</div>
+                    <div class="level-icon">
+                        <svg viewBox="0 0 100 100" class="icon-svg">
+                            <!-- Element cards -->
+                            <rect x="15" y="25" width="30" height="40" rx="4" fill="#FFD93D" transform="rotate(-10 30 45)"/>
+                            <text x="30" y="50" text-anchor="middle" fill="#333" font-size="18" font-weight="bold" transform="rotate(-10 30 50)">H</text>
+                            <rect x="40" y="30" width="30" height="40" rx="4" fill="#FF6B6B"/>
+                            <text x="55" y="55" text-anchor="middle" fill="white" font-size="18" font-weight="bold">C</text>
+                            <rect x="55" y="35" width="30" height="40" rx="4" fill="#4ECDC4" transform="rotate(10 70 55)"/>
+                            <text x="70" y="60" text-anchor="middle" fill="white" font-size="18" font-weight="bold" transform="rotate(10 70 55)">O</text>
+                        </svg>
+                    </div>
+                    <h2 class="level-title">Favorite Elements</h2>
+                    <p class="level-desc">Meet hydrogen, carbon, oxygen & more!</p>
+                    <div class="level-status">
+                        <span class="status-icon">⭐</span>
+                        <span>Ready!</span>
+                    </div>
+                </div>
+
+                <div class="path-connector"></div>
+
+                <!-- Level 6 -->
+                <div class="level-card" data-level="6" data-unlocked="true">
+                    <div class="level-number">6</div>
+                    <div class="level-icon">
+                        <svg viewBox="0 0 100 100" class="icon-svg">
+                            <!-- Water molecule -->
+                            <circle cx="50" cy="40" r="18" fill="#FF6B6B"/>
+                            <text x="50" y="45" text-anchor="middle" fill="white" font-size="14" font-weight="bold">O</text>
+                            <circle cx="30" cy="65" r="12" fill="#4ECDC4"/>
+                            <text x="30" y="69" text-anchor="middle" fill="white" font-size="12" font-weight="bold">H</text>
+                            <circle cx="70" cy="65" r="12" fill="#4ECDC4"/>
+                            <text x="70" y="69" text-anchor="middle" fill="white" font-size="12" font-weight="bold">H</text>
+                            <line x1="40" y1="52" x2="35" y2="58" stroke="#FFD93D" stroke-width="4"/>
+                            <line x1="60" y1="52" x2="65" y2="58" stroke="#FFD93D" stroke-width="4"/>
+                        </svg>
+                    </div>
+                    <h2 class="level-title">Molecules</h2>
+                    <p class="level-desc">When elements hold hands!</p>
+                    <div class="level-status">
+                        <span class="status-icon">💧</span>
+                        <span>Ready!</span>
+                    </div>
+                </div>
+
+                <div class="path-connector"></div>
+
+                <!-- Level 7 -->
+                <div class="level-card" data-level="7" data-unlocked="true">
+                    <div class="level-number">7</div>
+                    <div class="level-icon">
+                        <svg viewBox="0 0 100 100" class="icon-svg">
+                            <!-- Ion with charge -->
+                            <circle cx="50" cy="50" r="25" fill="#95E1D3"/>
+                            <circle cx="50" cy="50" r="8" fill="#FF6B6B"/>
+                            <circle cx="75" cy="35" r="6" fill="#4ECDC4"/>
+                            <circle cx="25" cy="35" r="6" fill="none" stroke="#4ECDC4" stroke-width="2" stroke-dasharray="3,2"/>
+                            <text x="80" y="25" fill="#FF6B6B" font-size="24" font-weight="bold">+</text>
+                        </svg>
+                    </div>
+                    <h2 class="level-title">Ions</h2>
+                    <p class="level-desc">When electrons don't match!</p>
+                    <div class="level-status">
+                        <span class="status-icon">⚡</span>
+                        <span>Ready!</span>
+                    </div>
+                </div>
+
+                <div class="path-connector"></div>
+
+                <!-- Level 8 -->
+                <div class="level-card" data-level="8" data-unlocked="true">
+                    <div class="level-number">8</div>
+                    <div class="level-icon">
+                        <svg viewBox="0 0 100 100" class="icon-svg">
+                            <!-- Compounds - salt shaker, water, etc -->
+                            <rect x="20" y="40" width="25" height="35" rx="3" fill="#F8F9FA"/>
+                            <rect x="20" y="40" width="25" height="10" rx="3" fill="#95E1D3"/>
+                            <circle cx="25" cy="60" r="2" fill="#ccc"/>
+                            <circle cx="32" cy="55" r="2" fill="#ccc"/>
+                            <circle cx="28" cy="65" r="2" fill="#ccc"/>
+                            <path d="M55 75 Q65 45 75 75 Z" fill="#4ECDC4" opacity="0.7"/>
+                            <ellipse cx="65" cy="75" rx="12" ry="4" fill="#4ECDC4"/>
+                        </svg>
+                    </div>
+                    <h2 class="level-title">Compounds</h2>
+                    <p class="level-desc">Compounds are everywhere!</p>
+                    <div class="level-status">
+                        <span class="status-icon">🧂</span>
+                        <span>Ready!</span>
+                    </div>
+                </div>
+
+                <div class="path-connector"></div>
+
+                <!-- Level 9 -->
+                <div class="level-card final" data-level="9" data-unlocked="true">
+                    <div class="level-number">9</div>
+                    <div class="level-icon">
+                        <svg viewBox="0 0 100 100" class="icon-svg">
+                            <!-- Periodic table mini -->
+                            <rect x="15" y="25" width="15" height="15" rx="2" fill="#FFD93D"/>
+                            <rect x="32" y="25" width="15" height="15" rx="2" fill="#FF6B6B"/>
+                            <rect x="49" y="25" width="15" height="15" rx="2" fill="#4ECDC4"/>
+                            <rect x="66" y="25" width="15" height="15" rx="2" fill="#6BCB77"/>
+                            <rect x="15" y="42" width="15" height="15" rx="2" fill="#95E1D3"/>
+                            <rect x="32" y="42" width="15" height="15" rx="2" fill="#DDA0DD"/>
+                            <rect x="49" y="42" width="15" height="15" rx="2" fill="#F4A460"/>
+                            <rect x="66" y="42" width="15" height="15" rx="2" fill="#87CEEB"/>
+                            <rect x="15" y="59" width="15" height="15" rx="2" fill="#98D8C8"/>
+                            <rect x="32" y="59" width="15" height="15" rx="2" fill="#F7DC6F"/>
+                            <rect x="49" y="59" width="15" height="15" rx="2" fill="#BB8FCE"/>
+                            <rect x="66" y="59" width="15" height="15" rx="2" fill="#85C1E9"/>
+                        </svg>
+                    </div>
+                    <h2 class="level-title">The Periodic Table</h2>
+                    <p class="level-desc">The map of all elements!</p>
+                    <div class="level-status">
+                        <span class="status-icon">🗺️</span>
+                        <span>Final Level!</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with 💖 for curious minds</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

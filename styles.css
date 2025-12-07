@@ -1,0 +1,662 @@
+/* ===== CSS Variables ===== */
+:root {
+    /* Main palette - bright, playful colors */
+    --color-bg-dark: #1a1a2e;
+    --color-bg-medium: #16213e;
+    --color-bg-light: #0f3460;
+    
+    /* Accent colors */
+    --color-proton: #FF6B6B;
+    --color-electron: #4ECDC4;
+    --color-neutron: #95E1D3;
+    --color-energy: #FFD93D;
+    --color-nature: #6BCB77;
+    --color-magic: #DDA0DD;
+    
+    /* Text colors */
+    --color-text-light: #FFFFFF;
+    --color-text-soft: #E8E8E8;
+    --color-text-muted: #A0A0A0;
+    
+    /* Gradients */
+    --gradient-cosmic: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    --gradient-card: linear-gradient(145deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, rgba(78, 205, 196, 0.3) 0%, transparent 70%);
+    
+    /* Fonts */
+    --font-display: 'Fredoka', sans-serif;
+    --font-body: 'Nunito', sans-serif;
+    
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    
+    /* Border radius */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --radius-full: 50%;
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--gradient-cosmic);
+    color: var(--color-text-light);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* ===== Stars Background ===== */
+.stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--duration) ease-in-out infinite;
+    animation-delay: var(--delay);
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ===== App Container ===== */
+.app-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-lg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== Header ===== */
+.header {
+    text-align: center;
+    padding: var(--space-xl) 0;
+    position: relative;
+}
+
+.title {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    font-weight: 700;
+    margin-bottom: var(--space-sm);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-sm);
+}
+
+.title-word {
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+}
+
+.title-word.accent {
+    background: linear-gradient(135deg, var(--color-electron), var(--color-energy), var(--color-proton));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation-delay: 0.5s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.subtitle {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: var(--color-text-soft);
+    font-weight: 600;
+    opacity: 0;
+    animation: fadeInUp 0.8s ease-out 0.3s forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== Mascot ===== */
+.mascot-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: var(--space-lg);
+    position: relative;
+}
+
+.mascot {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.mascot:hover {
+    transform: scale(1.1);
+}
+
+.mascot-body {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.nucleus {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2px;
+}
+
+.proton {
+    width: 16px;
+    height: 16px;
+    background: var(--color-proton);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--color-proton);
+}
+
+.neutron {
+    width: 16px;
+    height: 16px;
+    background: var(--color-neutron);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--color-neutron);
+}
+
+.electron-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border: 2px solid rgba(78, 205, 196, 0.3);
+    border-radius: 50%;
+}
+
+.orbit-1 {
+    width: 80px;
+    height: 80px;
+    margin-left: -40px;
+    margin-top: -40px;
+    animation: spin 4s linear infinite;
+}
+
+.orbit-2 {
+    width: 110px;
+    height: 110px;
+    margin-left: -55px;
+    margin-top: -55px;
+    animation: spin 6s linear infinite reverse;
+}
+
+.electron {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: var(--color-electron);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--color-electron), 0 0 30px var(--color-electron);
+    top: -7px;
+    left: 50%;
+    margin-left: -7px;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.mascot-face {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.eye {
+    width: 8px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+    margin: 2px 4px;
+    position: relative;
+    animation: blink 4s ease-in-out infinite;
+}
+
+.eye::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #333;
+    border-radius: 50%;
+    top: 3px;
+    left: 2px;
+}
+
+@keyframes blink {
+    0%, 45%, 55%, 100% { transform: scaleY(1); }
+    50% { transform: scaleY(0.1); }
+}
+
+.mouth {
+    width: 15px;
+    height: 8px;
+    border-bottom: 3px solid white;
+    border-radius: 0 0 10px 10px;
+    margin-top: -5px;
+}
+
+/* ===== Speech Bubble ===== */
+.speech-bubble {
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--color-bg-dark);
+    padding: var(--space-md) var(--space-lg);
+    border-radius: var(--radius-lg);
+    max-width: 400px;
+    position: relative;
+    margin-top: var(--space-md);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    animation: bounceIn 0.6s ease-out;
+}
+
+.speech-bubble p {
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.speech-bubble strong {
+    color: var(--color-proton);
+}
+
+.bubble-tail {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    margin-left: -15px;
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 15px solid rgba(255, 255, 255, 0.95);
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ===== Level Map ===== */
+.level-map {
+    flex: 1;
+    padding: var(--space-xl) 0;
+}
+
+.path-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+/* ===== Level Cards ===== */
+.level-card {
+    background: var(--gradient-card);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-xl);
+    padding: var(--space-lg);
+    width: 100%;
+    max-width: 380px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto auto;
+    gap: var(--space-xs) var(--space-md);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: slideIn 0.5s ease-out forwards;
+}
+
+.level-card:nth-child(1) { animation-delay: 0.1s; }
+.level-card:nth-child(3) { animation-delay: 0.15s; }
+.level-card:nth-child(5) { animation-delay: 0.2s; }
+.level-card:nth-child(7) { animation-delay: 0.25s; }
+.level-card:nth-child(9) { animation-delay: 0.3s; }
+.level-card:nth-child(11) { animation-delay: 0.35s; }
+.level-card:nth-child(13) { animation-delay: 0.4s; }
+.level-card:nth-child(15) { animation-delay: 0.45s; }
+.level-card:nth-child(17) { animation-delay: 0.5s; }
+.level-card:nth-child(19) { animation-delay: 0.55s; }
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.level-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.05) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.level-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: rgba(78, 205, 196, 0.5);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(78, 205, 196, 0.2);
+}
+
+.level-card:hover::before {
+    opacity: 1;
+}
+
+.level-card:active {
+    transform: translateY(-2px) scale(0.98);
+}
+
+/* Featured level card */
+.level-card.featured {
+    border-color: var(--color-energy);
+    box-shadow: 0 0 30px rgba(255, 217, 61, 0.3);
+}
+
+.level-card.final {
+    border-color: var(--color-magic);
+    box-shadow: 0 0 30px rgba(221, 160, 221, 0.3);
+}
+
+/* Level number badge */
+.level-number {
+    grid-row: span 3;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--color-electron) 0%, var(--color-nature) 100%);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 4px 15px rgba(78, 205, 196, 0.4);
+    align-self: center;
+}
+
+.level-card.featured .level-number {
+    background: linear-gradient(135deg, var(--color-energy) 0%, var(--color-proton) 100%);
+}
+
+.level-card.final .level-number {
+    background: linear-gradient(135deg, var(--color-magic) 0%, var(--color-proton) 100%);
+}
+
+/* Level icon */
+.level-icon {
+    width: 70px;
+    height: 70px;
+    grid-column: 2;
+    justify-self: end;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    padding: var(--space-xs);
+    transition: transform 0.3s ease;
+}
+
+.level-card:hover .level-icon {
+    transform: rotate(-5deg) scale(1.1);
+}
+
+.icon-svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Level title */
+.level-title {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--color-text-light);
+    grid-column: 2;
+    margin-top: auto;
+}
+
+/* Level description */
+.level-desc {
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+    grid-column: 2;
+}
+
+/* Level status */
+.level-status {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-size: 0.9rem;
+    color: var(--color-electron);
+    font-weight: 600;
+}
+
+.status-icon {
+    font-size: 1.2rem;
+}
+
+/* ===== Path Connector ===== */
+.path-connector {
+    width: 4px;
+    height: 30px;
+    background: linear-gradient(to bottom, var(--color-electron), var(--color-nature));
+    border-radius: 2px;
+    opacity: 0.5;
+    position: relative;
+}
+
+.path-connector::before,
+.path-connector::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--color-electron);
+    border-radius: 50%;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0.7;
+}
+
+.path-connector::before {
+    top: -3px;
+}
+
+.path-connector::after {
+    bottom: -3px;
+    background: var(--color-nature);
+}
+
+/* ===== Footer ===== */
+.footer {
+    text-align: center;
+    padding: var(--space-lg) 0;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+}
+
+/* ===== Responsive Design ===== */
+@media (min-width: 768px) {
+    .path-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-lg);
+        max-width: 800px;
+        margin: 0 auto;
+    }
+    
+    .path-connector {
+        display: none;
+    }
+    
+    .level-card {
+        max-width: none;
+    }
+    
+    .level-card:nth-child(odd) {
+        animation-name: slideInLeft;
+    }
+    
+    .level-card:nth-child(even) {
+        animation-name: slideInRight;
+    }
+    
+    @keyframes slideInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes slideInRight {
+        from {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+    .path-container {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 1100px;
+    }
+}
+
+/* ===== Accessibility ===== */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===== Focus States ===== */
+.level-card:focus {
+    outline: 3px solid var(--color-electron);
+    outline-offset: 4px;
+}
+
+.level-card:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ===== Locked Level State ===== */
+.level-card[data-unlocked="false"] {
+    opacity: 0.5;
+    filter: grayscale(0.5);
+    cursor: not-allowed;
+}
+
+.level-card[data-unlocked="false"]:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.level-card[data-unlocked="false"] .level-status {
+    color: var(--color-text-muted);
+}
+
+.level-card[data-unlocked="false"] .level-status::before {
+    content: '🔒 ';
+}
+
